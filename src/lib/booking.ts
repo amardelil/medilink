@@ -44,3 +44,8 @@ export function formatBookingDate(isoDate: string): string {
     weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
 }
+export const APPOINTMENT_STATUSES = ["pending", "confirmed", "completed", "cancelled"] as const;
+export type AppointmentStatusValue = (typeof APPOINTMENT_STATUSES)[number];
+export const STATUS_LABELS: Record<AppointmentStatusValue, string> = {
+  pending: "Pending", confirmed: "Confirmed", completed: "Completed", cancelled: "Cancelled",
+};
