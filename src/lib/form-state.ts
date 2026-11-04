@@ -17,3 +17,5 @@ export type InquiryState =
   | { status: "idle" }
   | { status: "error"; message: string; fieldErrors: FieldErrors<InquiryField>; values: InquiryValues; }
   | { status: "success"; name: string };
+export type LoginState = { error: string | null };
+export type MutationResult = { ok: true } | { ok: false; error: string };
