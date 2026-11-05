@@ -37,7 +37,7 @@ export function toFieldErrors<K extends string>(error: z.ZodError): Partial<Reco
   const { fieldErrors } = z.flattenError(error);
   const result: Partial<Record<K, string>> = {};
   for (const [key, messages] of Object.entries(fieldErrors)) {
-    const first = messages?.[0];
+    const first = (messages as string[])?.[0];
     if (first) result[key as K] = first;
   }
   return result;
