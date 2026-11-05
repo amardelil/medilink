@@ -1,0 +1,29 @@
+import { Hero } from "@/components/home/hero";
+import { StatsStrip } from "@/components/home/stats-strip";
+import { Features } from "@/components/home/features";
+import { SpecialistsPreview } from "@/components/home/specialists-preview";
+import { ServicesPreview } from "@/components/home/services-preview";
+import { CtaBanner } from "@/components/home/cta-banner";
+import { Testimonials } from "@/components/home/testimonials";
+import { EmergencyButton } from "@/components/home/emergency-button";
+import { getFeaturedServices } from "@/lib/queries";
+
+export const metadata = { alternates: { canonical: "/" } };
+export const revalidate = 3600;
+
+export default async function Home() {
+  const featuredServices = await getFeaturedServices(4);
+
+  return (
+    <>
+      <Hero />
+      <StatsStrip />
+      <Features />
+      <SpecialistsPreview />
+      <ServicesPreview services={featuredServices} />
+      <CtaBanner />
+      <Testimonials />
+      <EmergencyButton />
+    </>
+  );
+}
