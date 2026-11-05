@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DoctorAvatar } from "@/components/doctors/doctor-avatar";
 import { Badge } from "@/components/ui/badge";
@@ -22,7 +22,7 @@ export function FeaturedDoctors({ doctors }: { doctors: FeaturedDoctor[] }) {
             <li key={doctor.id}>
               <Card interactive className="relative flex h-full flex-col items-center text-center bg-slate-50/50 border-slate-100">
                 <DoctorAvatar seed={doctor.avatarSeed} size={96} />
-                <Badge variant="primary" className="mt-5 bg-teal-100 text-teal-800">{doctor.specialization}</Badge>
+                <Badge variant="primary" className="mt-5 bg-teal-100 text-teal-800">{doctor.specializationName}</Badge>
                 <h3 className="mt-3 text-lg font-semibold text-ink">
                   <Link href={`/doctors/${doctor.slug}`} className="after:absolute after:inset-0">{doctor.fullName}</Link>
                 </h3>
