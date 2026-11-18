@@ -4,20 +4,23 @@ import { Features } from "@/components/home/features";
 import { Hero } from "@/components/home/hero";
 import { SpecialistsPreview } from "@/components/home/specialists-preview";
 import { StatsStrip } from "@/components/home/stats-strip";
+import { TechnologySection } from "@/components/home/technology-section";
 import { Testimonials } from "@/components/home/testimonials";
 
 export const metadata = { alternates: { canonical: "/" } };
+export const revalidate = 3600;
 
 export default function HomePage() {
   return (
-    <>
+    <div className="flex flex-col">
       <Hero />
-      <StatsStrip />
-      <Features />
-      <SpecialistsPreview />
+      <div className="border-t border-slate-200"><StatsStrip /></div>
+      <div className="border-t border-slate-200"><Features /></div>
+      <div className="border-t border-slate-200"><SpecialistsPreview /></div>
+      <div className="border-t border-slate-200"><TechnologySection /></div>
       <CtaBanner />
-      <Testimonials />
+      <div className="border-t border-slate-200"><Testimonials /></div>
       <EmergencyButton />
-    </>
+    </div>
   );
 }

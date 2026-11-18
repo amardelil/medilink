@@ -20,3 +20,9 @@ export const navItems: readonly NavItem[] = [
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
 ];
+
+export const heroImage = {
+  src: "/hero-bg.jpg", // Make sure this exists in your public folder
+  alt: "A doctor speaking with a patient in a bright consultation room",
+  credit: "Local image",
+};
